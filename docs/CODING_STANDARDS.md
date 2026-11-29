@@ -14,8 +14,8 @@ src/
   schema.rs         Diesel-generated schema for every table (stays global)
   common/           HTTP plumbing shared by every feature: errors.rs, http.rs
   db/               connection pool
-  storage/          object storage (AvatarStorage trait and RustFS implementation)
-  auth/             sign-in, tokens, JWT, the CurrentUser extractor; permissions/ (roles)
+  storage/          object storage for avatars and attachments (ObjectStorage trait and RustFS implementation)
+  auth/             sign-in, tokens, JWT, the CurrentUser and AdminUser extractors; permissions/ (roles)
   social/           the messenger: users, presence, friends, conversations, groups, messages, ...
   rooms/            meetings/, calls/, history/ (HTTP side of rooms; media flows in sfu/)
   admin/            the admin permission gate, /admin/me, overview; mounts every feature's admin.rs
@@ -40,13 +40,15 @@ A file exists only when the feature needs it. When a file plays one of these rol
 | `models.rs` | `models.py` | Diesel `Queryable`/`Insertable` row structs only. |
 | `services.rs` | (none) | Logic and queries that **other** features call. The feature's public API. |
 | `admin.rs` | `admin.py` | The admin API for this feature, mounted by `admin/`. |
-| `extractors.rs` | (none) | Axum extractors that the feature provides to others. Today only `auth/` and `admin/` have one. |
+| `extractors.rs` | (none) | Axum extractors that the feature provides to others. Only `auth/` has one. It holds `CurrentUser` and `AdminUser`, because only `auth` constructs them. |
 
-Other files are allowed only for non-HTTP concerns, named by noun, for example `events/hub.rs` or `link_previews/fetcher.rs`.
+Other files are allowed only for non-HTTP concerns, named by noun, for example `link_previews/fetcher.rs` or `groups/validation.rs`.
 
 Do not add `services.rs` only to make handlers thin. Handlers keep their own queries. Logic moves to `services.rs` when a second feature needs it.
 
-**Size rule:** when a feature's `handlers.rs` grows past about 800 lines, split the feature into nested features.
+A response type that more than one feature returns lives in the owning feature's `services.rs`, not in its private `serializers.rs`. For example, `ConversationResponse` is in `social/conversations/services.rs`, because groups and group invitations also return it. `MessageAttachmentResponse` in `social/messages/services.rs` and `LiveCallResponse` in `rooms/calls/services.rs` follow the same rule. HTTP helpers that more than one feature uses go there too, for example the avatar query, response, and upload in `social/users/services.rs`.
+
+**Size rule:** when a feature's `handlers.rs` grows past about 800 lines, split the feature into nested features, or move its non-HTTP rules into a noun file.
 
 Module names use the glossary terms in `GLOSSARY.md`, for example `rooms/calls`, not `call_sessions`. Database table names and URLs do not change when a module is renamed.
 
@@ -196,14 +198,14 @@ A missing or invalid token still returns `401` with the same body, and a missing
 
 - **A building block** for another feature's operation, such as `delete_user_data(conn, user_id)`, takes plain IDs and trusts its caller. Its doc comment says that the caller has already authorized.
 
-Do not inject a permission-checker trait. Add a trait only when a second real implementation exists, as with `AvatarStorage` (RustFS and a test fake) and `RoomRepository`.
+Do not inject a permission-checker trait. Add a trait only when a second real implementation exists, as with `ObjectStorage` (RustFS and a test fake) and `RoomRepository`.
 
 ## Errors
 
 Handlers return `ApiResult<T>` from `common/errors.rs`, which is `Result<T, ApiError>`. Do not declare a local `ApiResult`, `EmptyResult`, or `internal_error`.
 
 - `ApiError` converts from Diesel and pool errors, so `?` works without `.map_err(internal_error)`. These conversions log the error and return `500`.
-- A handler that gives `NotFound` a specific meaning maps it explicitly, for example `ApiError::not_found("Friendship not found")`.
+- A handler that gives `NotFound` a specific meaning maps it explicitly, for example `.map_err(ApiError::when_not_found("Friendship not found"))`. A write that a unique constraint can reject uses `ApiError::when_unique_violation(message)`, which returns `409`. Every other Diesel error still becomes the shared `500`.
 - The response body is plain text, the same contract the clients read today. A structured error body is part of the API redesign in `docs/API_DESIGN.md`.
 - Every response carries an `x-request-id` header, and CORS exposes it. Every request runs inside a tracing span with the request ID, the method, and the matched route, for example `DELETE /social/friends/{id}`. `ApiError` logs inside that span, so a log line shows which route failed and can be found by the ID the client saw.
 - Do not put Rust module names in responses. Modules move during refactors, and their names expose internals. The route and, later, the error code identify a failure.

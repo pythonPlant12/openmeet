@@ -6,7 +6,7 @@ The server is organized by feature, as Django organizes apps. Each feature is a 
 
 - **Full DDD layering** (domain, application, and infrastructure layers, repositories, entities separate from Diesel rows). Rejected because most of the server is CRUD for a messenger. The ceremony would roughly double the files and add little. Feature folders with a public `services.rs` keep the useful parts: clear boundaries and module names from `GLOSSARY.md`.
 - **A Cargo workspace with one crate per context.** Rejected for now, because at about 20,000 lines it is not worth the build and dependency overhead. With the boundaries in place, a later split is mechanical.
-- **An injected permission-checker trait.** Rejected because permissions have one implementation. Instead, `CurrentUser` and `AdminUser` can only be built by `auth`, so a service that takes one has compile-time proof that authentication ran, and it checks its own permissions. A trait is added only when a second real implementation exists, as with `AvatarStorage` and `RoomRepository`.
+- **An injected permission-checker trait.** Rejected because permissions have one implementation. Instead, `CurrentUser` and `AdminUser` can only be built by `auth`, so a service that takes one has compile-time proof that authentication ran, and it checks its own permissions. A trait is added only when a second real implementation exists, as with `ObjectStorage` and `RoomRepository`.
 
 ## Consequences
 
