@@ -6,13 +6,21 @@ OpenMeet is a messenger with video meetings. People chat in conversations and ta
 
 ### Rooms
 
+**Room**:
+The live place where people see and hear each other. Every meeting and every call takes place in one.
+_Avoid_: Channel, session
+
 **Meeting**:
-A room that anyone with its link and access can join.
+A room you join by its link. Nobody is rung, and its owner can limit who may enter.
 _Avoid_: Conference, session
 
 **Call**:
-A meeting started from a conversation and tied to that conversation's members.
+A room started from a conversation. Its members are rung, and only they can join. A call is not a meeting, and sharing its link lets nobody else in.
 _Avoid_: Call session (outside the code), ring
+
+**Meeting history**:
+The list of past meetings and calls you were in, one entry for each time the room was live.
+_Avoid_: Meeting session, call log
 
 **Call screen**:
 The in-room screen that meetings and calls share.

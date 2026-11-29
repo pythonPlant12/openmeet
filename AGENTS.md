@@ -336,6 +336,7 @@ The immediate goal is not to redesign the product. It is to make the existing me
 
 - Work like a senior engineer on a brownfield codebase: read the surrounding code first, then make the smallest change that fixes the root cause.
 - Reuse existing patterns, helpers, components, and naming. Do not add a new abstraction, library, or pattern when one already exists in the codebase.
+- Server code follows `docs/CODING_STANDARDS.md`: feature folders, fixed file roles, and visibility-enforced feature boundaries. This replaces the server layout described in the Conventions and Architecture sections above. API changes follow `docs/API_DESIGN.md`.
 - UI work uses the Harbor design system: existing tokens, `src/components/ui/**` primitives, the Styling Guide below, and `docs/STYLING.md`. Do not invent new colors, spacing, or one-off component styles.
 - Keep changes focused on the task. Report unrelated problems instead of fixing them silently.
 - A change is complete only when it is verified: relevant tests, type checks, and lint pass, and behavior changes are checked in the running app where feasible.
