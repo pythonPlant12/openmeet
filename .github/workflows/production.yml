@@ -142,11 +142,68 @@ jobs:
         working-directory: openmeet-server
         run: cargo check
 
+  # openmeet-admin is private and marked `update = none`, so the recursive checkout skips it. A read-only deploy key
+  # for that repository (secret ADMIN_DEPLOY_KEY) checks out the commit the root repository pins.
+  test-admin:
+    name: Test Admin Panel
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Read the pinned admin commit
+        id: admin
+        run: echo "sha=$(git rev-parse HEAD:openmeet-admin)" >> "$GITHUB_OUTPUT"
+
+      - name: Check out openmeet-admin
+        uses: actions/checkout@v7
+        with:
+          repository: pythonPlant12/openmeet-admin
+          ref: ${{ steps.admin.outputs.sha }}
+          path: openmeet-admin
+          ssh-key: ${{ secrets.ADMIN_DEPLOY_KEY }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: openmeet-admin/package.json
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: openmeet-admin/.nvmrc
+          cache: 'pnpm'
+          cache-dependency-path: openmeet-admin/pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: openmeet-admin
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        working-directory: openmeet-admin
+        run: pnpm type-check
+
+      - name: Lint
+        working-directory: openmeet-admin
+        run: pnpm lint
+
+      - name: Unit tests
+        working-directory: openmeet-admin
+        run: pnpm test:unit --run
+
+      - name: Build
+        working-directory: openmeet-admin
+        run: pnpm build
+
+      - name: Build production image
+        run: docker build --target prod openmeet-admin
+
   deploy:
     name: Deploy on VPS
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    needs: [test-client, test-server]
+    needs: [test-client, test-server, test-admin]
     if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
     environment: production
     concurrency:
@@ -163,9 +220,26 @@ jobs:
       - name: Add known hosts
         run: ssh-keyscan -T 10 -p ${{ secrets.VPS_PORT }} ${{ secrets.VPS_HOST }} >> ~/.ssh/known_hosts
 
+      # The VPS fetches the private admin panel through this agent, forwarded over the deploy SSH session. The agent
+      # holds only the read-only admin deploy key, so the key is never written to the VPS. GitHub's SSH host keys
+      # come from its API over HTTPS, so the VPS can verify github.com.
+      - name: Load the admin deploy key
+        env:
+          ADMIN_DEPLOY_KEY: ${{ secrets.ADMIN_DEPLOY_KEY }}
+        run: |
+          eval "$(ssh-agent -s)"
+          echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK" >> "$GITHUB_ENV"
+          echo "SSH_AGENT_PID=$SSH_AGENT_PID" >> "$GITHUB_ENV"
+          printf '%s\n' "$ADMIN_DEPLOY_KEY" | ssh-add -
+          {
+            echo "GITHUB_KNOWN_HOSTS<<EOF"
+            curl -fsS https://api.github.com/meta | jq -r '.ssh_keys[] | "github.com " + .'
+            echo "EOF"
+          } >> "$GITHUB_ENV"
+
       - name: Deploy
         run: |
-          ssh -o ConnectTimeout=15 -o ServerAliveInterval=30 -o ServerAliveCountMax=10 -p ${{ secrets.VPS_PORT }} ${{ secrets.VPS_USERNAME }}@${{ secrets.VPS_HOST }} "
+          ssh -A -o ConnectTimeout=15 -o ServerAliveInterval=30 -o ServerAliveCountMax=10 -p ${{ secrets.VPS_PORT }} ${{ secrets.VPS_USERNAME }}@${{ secrets.VPS_HOST }} "
             set -e
 
             REPO_DIR=\"/home/debian/openmeet\"
@@ -181,7 +255,8 @@ jobs:
             fi
 
             cd \$REPO_DIR
-            git fetch origin \"\$DEPLOY_BRANCH\"
+            # The admin submodule fetches through the rewrite below; a recursive fetch here would try its https URL.
+            git fetch --no-recurse-submodules origin \"\$DEPLOY_BRANCH\"
             if [ \"\$(git rev-parse \"origin/\$DEPLOY_BRANCH\")\" != \"\$DEPLOY_SHA\" ]; then
               echo \"Skipping stale deployment for \$DEPLOY_SHA\"
               exit 0
@@ -190,6 +265,15 @@ jobs:
             git reset --hard \"\$DEPLOY_SHA\"
             git submodule sync --recursive
             git submodule update --init --recursive --force
+
+            # The private admin panel, through the forwarded agent. --checkout overrides its update = none.
+            mkdir -p ~/.ssh
+            printf '%s\n' \"$GITHUB_KNOWN_HOSTS\" > ~/.ssh/github_known_hosts
+            GIT_SSH_COMMAND='ssh -o UserKnownHostsFile=~/.ssh/github_known_hosts -o StrictHostKeyChecking=yes' \\
+              git -c url.git@github.com:pythonPlant12/openmeet-admin.git.insteadOf=https://github.com/pythonPlant12/openmeet-admin.git \\
+              submodule update --init --checkout --force openmeet-admin
+            test -f openmeet-admin/package.json
+
             chmod +x deploy.sh
             ./deploy.sh
           "
@@ -199,3 +283,4 @@ jobs:
           curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-all-errors --connect-timeout 10 --max-time 20 --output /dev/null https://openmeets.eu/health
           curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-all-errors --connect-timeout 10 --max-time 20 --output /dev/null https://openmeets.eu/
           curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-all-errors --connect-timeout 10 --max-time 20 --output /dev/null https://sfu.openmeets.eu/health
+          curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-all-errors --connect-timeout 10 --max-time 20 --output /dev/null https://admin.openmeets.eu/health

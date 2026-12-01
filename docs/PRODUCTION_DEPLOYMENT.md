@@ -254,7 +254,10 @@ SSH_PRIVATE_KEY
 VPS_HOST
 VPS_PORT
 VPS_USERNAME
+ADMIN_DEPLOY_KEY
 ```
+
+`ADMIN_DEPLOY_KEY` is the private half of a read-only deploy key on the private `openmeet-admin` repository. The `Test Admin Panel` job checks out the pinned admin commit with it. The deploy job loads it into an SSH agent and forwards the agent to the VPS, which then fetches the admin panel without storing the key. The VPS SSH server must allow agent forwarding (`AllowAgentForwarding yes`, the default).
 
 The `production` environment in GitHub may also require manual approval before the job starts, depending on repository settings.
 
