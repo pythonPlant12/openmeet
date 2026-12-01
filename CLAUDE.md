@@ -60,7 +60,7 @@ pnpm build             # builds openmeet-client, then the release bundles
 cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 ```
 
-Admin panel (run in `openmeet-admin/`, uses pnpm only): `pnpm type-check`, `pnpm lint`, `pnpm test:unit --run`, `pnpm build`. Like `openmeet-native`, it is private and marked `update = none`; `make dev` and `deploy.sh` include it only when it is checked out.
+Admin panel (run in `openmeet-admin/`, uses pnpm only): `pnpm type-check`, `pnpm lint`, `pnpm test:unit --run`, `pnpm build`. It is private and marked `update = none`; `make dev` and `deploy.sh` include it only when it is checked out. CI checks it out with the `ADMIN_DEPLOY_KEY` secret, runs these checks, and the deploy job fetches it on the VPS through a forwarded SSH agent.
 
 `openmeet-native` is private and marked `update = none` in `.gitmodules`, so CI and deploys skip it; fetch it with `git submodule update --init --checkout openmeet-native`. Release builds serve the client from `http://localhost:47652`. That origin must be in the server's `CORS_ALLOWED_ORIGINS`. See `openmeet-native/README.md`. CI does not build the native app yet.
 

@@ -13,6 +13,6 @@
 [submodule "openmeet-admin"]
 	path = openmeet-admin
 	url = https://github.com/pythonPlant12/openmeet-admin.git
-	# Private repo. CI skips it; deploy.sh deploys it to admin.openmeets.eu only when it is checked out.
+	# Private repo. CI checks it out with the ADMIN_DEPLOY_KEY secret, tests it, and deploys it to admin.openmeets.eu.
 	# Fetch it with: git submodule update --init --checkout openmeet-admin
 	update = none
