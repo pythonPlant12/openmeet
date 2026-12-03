@@ -71,6 +71,10 @@ services:
       - RUSTFS_SECRET_KEY=${RUSTFS_SECRET_KEY}
       - RUSTFS_REGION=${RUSTFS_REGION:-us-east-1}
       - RUSTFS_AVATAR_BUCKET=${RUSTFS_AVATAR_BUCKET:-openmeet-avatars}
+      # GIF search for the chat /giphy command. The two URLs come from the root .env (values in .env.example),
+      # and GIPHY_API_KEY comes from openmeet-server/.env. Without them, GIF search answers 503.
+      - GIPHY_SEARCH_URL=${GIPHY_SEARCH_URL}
+      - GIPHY_MEDIA_URL=${GIPHY_MEDIA_URL}
     volumes:
       - ./certs:/app/certs:ro
     networks:
