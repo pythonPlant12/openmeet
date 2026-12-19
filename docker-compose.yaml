@@ -75,6 +75,8 @@ services:
       # and GIPHY_API_KEY comes from openmeet-server/.env. Without them, GIF search answers 503.
       - GIPHY_SEARCH_URL=${GIPHY_SEARCH_URL}
       - GIPHY_MEDIA_URL=${GIPHY_MEDIA_URL}
+      # Links in emails. SMTP_*, EMAIL_FROM, and GOOGLE_CLIENT_ID come from openmeet-server/.env.
+      - APP_URL=https://${DOMAIN:-openmeets.eu}
     volumes:
       - ./certs:/app/certs:ro
     networks:

@@ -14,6 +14,7 @@ Claude Code configuration for OpenMeet. `AGENTS.md` is the shared source of trut
 - **Rooms**: meetings, calls, and meeting history are in `openmeet-server/src/rooms/meetings/`, `rooms/calls/`, and `rooms/history/`. Their URLs stay under `/social`.
 - **Admin panel**: `openmeet-admin/` is a private submodule (Vue SPA, `admin.openmeets.eu`, dev port `5175`). Its API is `openmeet-server/src/admin/`, which owns `/admin/me` and the overview and mounts the `admin.rs` routes of each feature (`social/users/`, `auth/permissions/`, `rooms/meetings/`). The `auth::AdminUser` extractor gates every admin route. Roles and permissions are in the `roles`, `permissions`, and `role_permissions` tables; `openmeet-server/src/auth/permissions/services.rs` defines the `Permission` catalog and the `require_permission` check. A new permission needs a migration row and a `Permission` variant.
 - **Object storage**: RustFS (S3-compatible) stores avatars and message attachments. The server code is in `openmeet-server/src/storage/` (the `ObjectStorage` trait and its RustFS client), and RustFS runs as the `rustfs` service in both Compose files.
+- **Email**: `openmeet-server/src/email/` renders the templates in `openmeet-server/templates/email/` (`<name>.html`, `<name>.txt` with a `subject` block, shared `styles.css` inlined at render time) and queues delivery through the `EmailTransport` trait (SMTP). In dev, Mailpit catches every email at `http://localhost:8026`. Email verification, password reset, and Google sign-in (`auth/google.rs`, on only when `GOOGLE_CLIENT_ID` is set) are in `openmeet-server/src/auth/`.
 - **Migrations**: there are many more than the two auth migrations listed in `AGENTS.md`. See `openmeet-server/migrations/`.
 - **Lockfile**: `openmeet-server/Cargo.lock` now exists.
 - **CI**: the single workflow `.github/workflows/production.yml` replaces `build.yml`, `test.yml`, and `deploy.yml`.
@@ -49,7 +50,7 @@ cargo test
 
 On macOS, `cargo test` fails to link with `ld: library 'pq' not found` unless Homebrew's `libpq` is on the linker path: `RUSTFLAGS="-L /opt/homebrew/opt/libpq/lib" cargo test`. The dev `sfu` container runs `cargo watch`, so server edits rebuild and restart automatically and new migrations apply on restart.
 
-Stack (run in the repo root): `make dev`, `make logs`, `make stop`, `make restart`. In dev, the frontend is on host port `5174`, the SFU/API is on `8081`, and RustFS is on `9000`/`9001`. The `seed` service loads `openmeet-server/dev/seed.sql` into the dev database.
+Stack (run in the repo root): `make dev`, `make logs`, `make stop`, `make restart`. In dev, the frontend is on host port `5174`, the SFU/API is on `8081`, RustFS is on `9000`/`9001`, and the Mailpit inbox is on `8026`. The `seed` service loads `openmeet-server/dev/seed.sql` into the dev database.
 
 These match the CI gates in `production.yml`: client type-check, lint, unit tests, and build; server `cargo check --release`, `cargo build --release`, and `cargo test`.
 

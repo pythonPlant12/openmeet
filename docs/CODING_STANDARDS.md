@@ -15,7 +15,9 @@ src/
   common/           HTTP plumbing shared by every feature: errors.rs, http.rs
   db/               connection pool
   storage/          object storage for avatars and attachments (ObjectStorage trait and RustFS implementation)
-  auth/             sign-in, tokens, JWT, the CurrentUser and AdminUser extractors; permissions/ (roles)
+  email/            outgoing email: templates from templates/email/, the delivery queue, transports (SMTP)
+  auth/             sign-in (password and Google), tokens, JWT, email verification, password reset, the
+                    CurrentUser and AdminUser extractors; permissions/ (roles)
   social/           the messenger: users, presence, friends, conversations, groups, messages, ...
   rooms/            meetings/, calls/, history/ (HTTP side of rooms; media flows in sfu/)
   admin/            the admin permission gate, /admin/me, overview; mounts every feature's admin.rs
@@ -115,7 +117,7 @@ Diesel's `schema.rs` stays global, so the compiler does not enforce these rules.
 
 | Owner | Tables |
 |---|---|
-| `auth` | `users`, `refresh_tokens` |
+| `auth` | `users`, `refresh_tokens`, `user_identities`, `email_tokens` |
 | `auth/permissions` | `roles`, `permissions`, `role_permissions` |
 | `social/presence` | `user_presence` |
 | `social/friends` | `friendships` |
