@@ -125,6 +125,7 @@ Diesel's `schema.rs` stays global, so the compiler does not enforce these rules.
 | `social/groups/invitations` | `group_invitations` |
 | `social/messages` | `conversation_messages`, `conversation_message_attachments`, `message_reactions` |
 | `social/notifications` | `notifications` |
+| `social/segments` | `chat_segments`, `chat_segment_conversations` |
 | `rooms/calls` | `call_sessions`, `call_session_members`, `revoked_sfu_rooms` |
 | `rooms/meetings` | `meeting_rooms`, `meeting_room_invitations` |
 | `rooms/history` | `meeting_sessions`, `meeting_participants`, `call_read_states` |

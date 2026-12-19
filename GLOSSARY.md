@@ -77,3 +77,7 @@ _Avoid_: Online tag, status dot
 **Chat view**:
 One of the three filters of the conversations list: Chats (all), Group chats, and Friends chats.
 _Avoid_: Tab, mode, filter
+
+**Segment**:
+Your own named set of conversations, shown as a chip above the conversations list. Picking it limits the list to its conversations. Only you see it, and a conversation can be in several segments.
+_Avoid_: Folder, group (a group is a group chat), tag, label
