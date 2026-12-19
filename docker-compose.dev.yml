@@ -73,6 +73,7 @@ services:
       - VITE_TURN_URL=turn:${OPENMEET_DEV_HOST_IP:-localhost}:3478
       - VITE_TURN_USER=openmeet
       - VITE_TURN_PASSWORD=openmeet_dev_turn
+      - VITE_GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
     command: sh -c "pnpm install --frozen-lockfile && pnpm dev --host 0.0.0.0"
     depends_on:
       - sfu
@@ -96,6 +97,13 @@ services:
     command: sh -c "pnpm install --frozen-lockfile && pnpm dev --host 0.0.0.0"
     depends_on:
       - sfu
+
+  # Catches every email the dev SFU sends. Web UI on host port 8026 (8025 is often taken by MailHog).
+  mailpit:
+    container_name: openmeet_mailpit
+    image: axllent/mailpit:latest
+    ports:
+      - "8026:8025"
 
   coturn:
     container_name: openmeet_coturn
@@ -190,11 +198,22 @@ services:
       - GIPHY_SEARCH_URL=${GIPHY_SEARCH_URL:-}
       - GIPHY_MEDIA_URL=${GIPHY_MEDIA_URL:-}
       - GIPHY_API_KEY=${GIPHY_API_KEY:-}
+      # Emails go to Mailpit; read them at http://localhost:8026. Links in emails point at APP_URL.
+      - APP_URL=http://localhost:5174
+      - EMAIL_FROM=OpenMeet <no-reply@openmeet.local>
+      - SMTP_HOST=mailpit
+      - SMTP_PORT=1025
+      - SMTP_SECURITY=none
+      # Google sign-in: set GOOGLE_CLIENT_ID in your shell or the root .env (an OAuth web client ID with
+      # http://localhost:5174 as an authorized JavaScript origin). Without it, the Google button is hidden.
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
       - CARGO_TARGET_DIR=/app/target
       # jemalloc: return memory to OS (5 second decay)
       - MALLOC_CONF=background_thread:true,dirty_decay_ms:5000,muzzy_decay_ms:5000
     command: sh -c "cargo install cargo-watch && cargo watch -x run"
     depends_on:
+      mailpit:
+        condition: service_started
       postgres:
         condition: service_healthy
       coturn:

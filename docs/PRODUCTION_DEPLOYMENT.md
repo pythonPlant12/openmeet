@@ -163,6 +163,9 @@ VITE_TURN_URL=turn:turn.openmeets.eu:3478
 VITE_TURN_USER=openmeet
 VITE_TURN_PASSWORD=replace_with_the_same_turn_password_as_root_env
 VITE_STUN_URL=stun:stun.l.google.com:19302
+
+# Same value as GOOGLE_CLIENT_ID in openmeet-server/.env. Empty hides the Google button.
+VITE_GOOGLE_CLIENT_ID=
 ```
 
 These values are compiled into the frontend image at build time. Rebuild the frontend after changing them.
@@ -200,6 +203,22 @@ PUBLIC_IP=<VPS_PUBLIC_IP>
 UDP_PORT_MIN=50000
 UDP_PORT_MAX=51000
 ```
+
+# Email (verification and password reset links). Any SMTP provider works. APP_URL is set by docker-compose.yaml.
+EMAIL_FROM=OpenMeet <no-reply@openmeets.eu>
+SMTP_HOST=smtp.your-provider.example
+SMTP_PORT=587
+SMTP_SECURITY=starttls
+SMTP_USERNAME=replace_with_the_smtp_username
+SMTP_PASSWORD=replace_with_the_smtp_password
+
+# Google sign-in. Empty turns it off.
+GOOGLE_CLIENT_ID=
+```
+
+Without `SMTP_HOST` the server starts, logs a warning, and sends no email: new accounts cannot verify their address and nobody can reset a password. Use a sender domain with SPF and DKIM records from your provider, or the emails land in spam.
+
+To turn on Google sign-in, create an OAuth 2.0 client of type "Web application" in Google Cloud Console (APIs & Services > Credentials). Add `https://openmeets.eu` and `https://www.openmeets.eu` as authorized JavaScript origins; no redirect URI is needed. Put the client ID in both `GOOGLE_CLIENT_ID` here and `VITE_GOOGLE_CLIENT_ID` in the client env, then rebuild the frontend. The OAuth consent screen needs only the default `openid`, `email`, and `profile` scopes.
 
 `USE_TLS=false` is intentional for this Docker Compose setup because Nginx terminates HTTPS and proxies plain HTTP/WebSocket traffic to the SFU container.
 
