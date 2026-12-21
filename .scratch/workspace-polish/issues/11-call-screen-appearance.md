@@ -4,12 +4,17 @@
 
 **Blocked by:** 09 (App appearance setting, with the workspace in dark)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] The meeting controls offer Dark, Light, and Match app; Dark is the default
-- [ ] The choice covers the call screen, mini call, popout, full screen view, and chat panel
-- [ ] The dashboard keeps the app's appearance while the call screen uses its own
-- [ ] The choice is kept on this device across rooms and reloads
-- [ ] E2E covers the override inside the room and the unchanged dashboard
+- [x] The meeting controls offer Dark, Light, and Match app; Dark is the default
+- [x] The choice covers the call screen, mini call, popout, full screen view, and chat panel
+- [x] The dashboard keeps the app's appearance while the call screen uses its own
+- [x] The choice is kept on this device across rooms and reloads
+- [x] E2E covers the override inside the room and the unchanged dashboard
 
 Spec: `../spec.md`. Terms: `GLOSSARY.md`.
+
+## Comments
+
+- Resolved on nikita/workspace-polish: client 364f7bc
+- The setting is in the meeting ⋮ menu (`MeetingActionMenu`), which the desktop controls, the phone bar, the mini call, and the popout all use; it is not in the phone controls panel. New tokens `--harbor-stage` / `--harbor-stage-tile`. `MeetingControls` prop `dark` became `tone` (`'dark' | 'light' | null`). In Dark, the mini call now shows grey initials and dark name chips. A new portaled call part must be added to both the dark and the light scope lists in `index.css`. E2E covers the call screen, chat panel, and mini call; the popout and full screen view take the same scope classes (popout renders `MiniCallView`) but are not covered by E2E.
