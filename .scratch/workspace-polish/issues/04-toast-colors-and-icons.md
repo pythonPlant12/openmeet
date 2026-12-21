@@ -4,12 +4,16 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] `--harbor-success` and `--harbor-warning` exist, each with a soft variant and light and dark values, exposed as Tailwind `harbor-*` colors
-- [ ] Warning toasts use their own warning icon, not the error icon
-- [ ] Success, warning, error, and info toasts each use their token color
-- [ ] No raw hex colors are added to components
-- [ ] A component test covers the icon and color for each kind
+- [x] `--harbor-success` and `--harbor-warning` exist, each with a soft variant and light and dark values, exposed as Tailwind `harbor-*` colors
+- [x] Warning toasts use their own warning icon, not the error icon
+- [x] Success, warning, error, and info toasts each use their token color
+- [x] No raw hex colors are added to components
+- [x] A component test covers the icon and color for each kind
 
 Spec: `../spec.md`. Terms: `GLOSSARY.md`.
+
+## Comments
+
+Resolved on nikita/workspace-polish: client 9fdf169
