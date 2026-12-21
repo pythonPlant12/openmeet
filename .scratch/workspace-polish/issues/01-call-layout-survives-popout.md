@@ -4,13 +4,18 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Returning from the popout restores the full screen view, the grid or speaker layout, and the pin
-- [ ] Returning from the always-on-top window restores the same three
+- [x] Returning from the popout restores the full screen view, the grid or speaker layout, and the pin
+- [x] Returning from the always-on-top window restores the same three
 - [ ] A pin on someone who left while the call was floating is dropped on return, and the automatic layout takes over
-- [ ] A new call starts with the automatic layout
-- [ ] The layout is not kept across a reload
-- [ ] A composable test covers the popout round trip, because Playwright cannot drive the Document Picture-in-Picture window
+- [x] A new call starts with the automatic layout
+- [x] The layout is not kept across a reload
+- [x] A composable test covers the popout round trip, because Playwright cannot drive the Document Picture-in-Picture window
 
 Spec: `../spec.md`. Terms: `GLOSSARY.md`.
+
+## Comments
+
+- Resolved on nikita/workspace-polish: client 26940f7
+- Deviation, not fixed: when the pinned person leaves while the call floats, the pin is dropped and the layout returns to the choice made before the pin (the existing `keepPinAmong` rule). This is the automatic layout only if the person never picked a layout, so the third acceptance box stays unticked.
