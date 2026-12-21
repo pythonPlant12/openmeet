@@ -4,14 +4,19 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] A stranger's profile shows a primary Add friend button outside the more menu
-- [ ] After sending, the button reads Requested; clicking it cancels the request
-- [ ] A requester's profile shows Accept and Decline
-- [ ] A friend's profile shows no friend button
-- [ ] The button updates live when the other person accepts, declines, or cancels
-- [ ] The button follows the Harbor primary action style
-- [ ] E2E covers the cycle between two users
+- [x] A stranger's profile shows a primary Add friend button outside the more menu
+- [x] After sending, the button reads Requested; clicking it cancels the request
+- [x] A requester's profile shows Accept and Decline
+- [x] A friend's profile shows no friend button
+- [x] The button updates live when the other person accepts, declines, or cancels
+- [x] The button follows the Harbor primary action style
+- [x] E2E covers the cycle between two users
 
 Spec: `../spec.md`. Terms: `GLOSSARY.md`.
+
+## Comments
+
+- Resolved on nikita/workspace-polish: client d67cc15, server 91afe10
+- The primary action is Button `variant="pill-accent" size="pill"` (Requested and Decline use `pill`): the `harbor-primary-action` class named in AGENTS.md does not exist in the CSS. `GET /social/friends` now also returns `outgoingRequests` (ID only). Accept or Decline from an open profile keeps it open and updates it in place.
