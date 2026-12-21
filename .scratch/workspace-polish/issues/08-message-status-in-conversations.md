@@ -4,16 +4,23 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] The per-user conversation read state has a delivered sequence that only moves forward
-- [ ] Clients report the highest received sequence when they receive the conversation list or messages
-- [ ] The message list response includes the sequences through which all other members have received and read messages
-- [ ] Own messages show clock, ✓, grey ✓✓, and teal ✓✓ correctly in direct chats and groups
+- [x] The per-user conversation read state has a delivered sequence that only moves forward
+- [x] Clients report the highest received sequence when they receive the conversation list or messages
+- [x] The message list response includes the sequences through which all other members have received and read messages
+- [x] Own messages show clock, ✓, grey ✓✓, and teal ✓✓ correctly in direct chats and groups
 - [ ] Ticks appear on text, attachments, voice messages, GIFs, and replies, and never on other people's messages
-- [ ] Ticks update live through the Conversations refresh
-- [ ] A message sent to an offline recipient turns delivered when the recipient comes back online
-- [ ] A failed send shows a red "!" with Retry, and Retry sends the message
-- [ ] A server unit test covers the aggregation; E2E covers a direct chat and a group with text and an attachment
+- [x] Ticks update live through the Conversations refresh
+- [x] A message sent to an offline recipient turns delivered when the recipient comes back online
+- [x] A failed send shows a red "!" with Retry, and Retry sends the message
+- [x] A server unit test covers the aggregation; E2E covers a direct chat and a group with text and an attachment
 
 Spec: `../spec.md`. Terms: `GLOSSARY.md`.
+
+## Comments
+
+- Resolved on nikita/workspace-polish: client 7797deb, server 4e33924
+- Deviation: the client does not send a sequence. It calls `POST /social/conversations/delivered` on every `conversations` live update and on connect, and the server raises delivered to each conversation's latest message. A failed send no longer restores the composer text; the failed message with Retry replaces it. New group members start at 0, so older messages fall back to one tick until their app reports delivery.
+- The delivered endpoint covers only the user's groups and direct conversations (the conversations they may read); meeting chats keep no delivery progress, so own meeting chat messages show one tick. Ticks on voice messages, GIFs, and replies use the same path but are not covered by E2E.
+- Merge fix (client b467403): opening `/dashboard?conversation=<id>` waited for nothing and lost a race with the first workspace load, so the deep link did not open the chat; it now waits for that load.
