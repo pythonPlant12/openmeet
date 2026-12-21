@@ -121,7 +121,7 @@ Diesel's `schema.rs` stays global, so the compiler does not enforce these rules.
 | `auth/permissions` | `roles`, `permissions`, `role_permissions` |
 | `social/presence` | `user_presence` |
 | `social/friends` | `friendships` |
-| `social/conversations` | `conversations`, `conversation_members`, `conversation_read_states`, `conversation_hidden_states`, `direct_message_requests` |
+| `social/conversations` | `conversations`, `conversation_members`, `conversation_read_states`, `conversation_hidden_states`, `conversation_pins`, `direct_message_requests` |
 | `social/groups/invitations` | `group_invitations` |
 | `social/messages` | `conversation_messages`, `conversation_message_attachments`, `message_reactions` |
 | `social/notifications` | `notifications` |
