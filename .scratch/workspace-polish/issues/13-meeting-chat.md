@@ -4,13 +4,18 @@
 
 **Blocked by:** 12 (A call's conversation chat inside the room)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] A meeting chat conversation kind exists, linked to one meeting room and created on first use
-- [ ] Every session of the same meeting room reuses the same meeting chat
-- [ ] Signed-in participants can read and send in the meeting chat while they are in the room, and cannot otherwise
-- [ ] The panel in a meeting shows the meeting chat with every chat feature
-- [ ] Meeting chats never appear in the conversations list
-- [ ] E2E: a meeting chat survives leaving and rejoining the same link
+- [x] A meeting chat conversation kind exists, linked to one meeting room and created on first use
+- [x] Every session of the same meeting room reuses the same meeting chat
+- [x] Signed-in participants can read and send in the meeting chat while they are in the room, and cannot otherwise
+- [x] The panel in a meeting shows the meeting chat with every chat feature
+- [x] Meeting chats never appear in the conversations list
+- [x] E2E: a meeting chat survives leaving and rejoining the same link
 
 Spec: `../spec.md`. Terms: `GLOSSARY.md`.
+
+## Comments
+
+Resolved on nikita/workspace-polish: client 9766660, server e880cfa
+Guests still use the old signaling chat until ticket 14. `conversations.creator_id` is NOT NULL, so ticket 14 needs a placeholder creator when a guest opens the meeting chat first.
