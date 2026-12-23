@@ -4,12 +4,17 @@
 
 **Blocked by:** 18 (Choosing receive quality for each tile)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Auto is the default choice for every tile
-- [ ] Small tiles get lower layers and the large tile a higher one
-- [ ] Auto drops a layer when connection quality is poor and recovers when it improves
-- [ ] The layer is re-picked on layout changes (grid, speaker, full screen view, resize) and quality changes
-- [ ] A pure-function unit test covers Auto resolution
+- [x] Auto is the default choice for every tile
+- [x] Small tiles get lower layers and the large tile a higher one
+- [x] Auto drops a layer when connection quality is poor and recovers when it improves
+- [x] The layer is re-picked on layout changes (grid, speaker, full screen view, resize) and quality changes
+- [x] A pure-function unit test covers Auto resolution
 
 Spec: `../spec.md`. Terms: `GLOSSARY.md`.
+
+## Comments
+
+- Resolved on nikita/workspace-polish: client 78e552d
+- When the last tile showing a person unmounts, Auto keeps their last pick (no drop to a lower layer while off screen, e.g. in the mini call).
