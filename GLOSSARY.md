@@ -52,7 +52,15 @@ _Avoid_: Name badge, label, caption
 
 **Pin**:
 Your own choice of who fills the large tile in the speaker layout. Only you see it.
-_Avoid_: Spotlight (for everyone), feature
+_Avoid_: Spotlight (for everyone), feature, pinned conversation (a different thing)
+
+**Full screen view**:
+The call screen view where only the media shows and the call controls hide until you move. It stays inside the app and is not the display's full screen.
+_Avoid_: Fullscreen (for the browser's or display's), immersive mode, focus mode
+
+**Meeting chat**:
+The kept chat of a meeting. It belongs to the meeting's link, so it continues each time that meeting is live, and you reopen it afterwards from meeting history. A call has no meeting chat: it uses the chat of the conversation it started from.
+_Avoid_: Room chat, in-call chat, call chat
 
 **Camera preview**:
 The pop-up that shows your camera before you turn it on for others.
@@ -81,3 +89,21 @@ _Avoid_: Tab, mode, filter
 **Segment**:
 Your own named set of conversations, shown as a chip above the conversations list. Picking it limits the list to its conversations. Only you see it, and a conversation can be in several segments.
 _Avoid_: Folder, group (a group is a group chat), tag, label
+
+**Pinned conversation**:
+A conversation you keep at the top of the conversations list, marked with a pin icon. Only you see it.
+_Avoid_: Pin (that is the speaker layout choice), favourite, starred
+
+**Message status**:
+How far your own message has got, shown as ticks: sending, sent (one tick), delivered (two ticks), and read (two teal ticks). In a group, a message counts as delivered or read only when every other member has received or read it. In a meeting chat, the same applies to everyone else who was in the room when it was sent.
+_Avoid_: Receipt, seen status
+
+### App
+
+**Appearance**:
+Whether the app shows light or dark, or follows your device's system setting. Each device keeps its own.
+_Avoid_: Theme (the code uses it for branding), dark mode toggle, color scheme
+
+**Call screen appearance**:
+Whether the call screen, the mini call, and the meeting chat show dark, light, or match the app's appearance. Inside a room it takes priority over the app's appearance and leaves the rest of the app unchanged. Each device keeps its own.
+_Avoid_: Meeting theme, room mode
