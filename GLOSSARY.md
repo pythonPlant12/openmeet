@@ -98,6 +98,18 @@ _Avoid_: Pin (that is the speaker layout choice), favourite, starred
 How far your own message has got, shown as ticks: sending, sent (one tick), delivered (two ticks), and read (two teal ticks). In a group, a message counts as delivered or read only when every other member has received or read it. In a meeting chat, the same applies to everyone else who was in the room when it was sent.
 _Avoid_: Receipt, seen status
 
+**Formatting**:
+How the text of a message looks and is arranged: bold, italic, links, lists, quotes, code. Messages sent before formatting existed keep every character as it was typed.
+_Avoid_: Markdown (to users), rich text, styling
+
+**Code block**:
+Lines of code in a message, shown with their language, colours, and a Copy button. The sender can correct the language, and everyone sees that choice.
+_Avoid_: Snippet, fence
+
+**Edited message**:
+A message whose sender changed its text after sending it. It carries the label "Edited" and keeps its place in the conversation. For someone who had already read it, it is unread again until they see the new text.
+_Avoid_: Updated message, revision, message version
+
 ### App
 
 **Appearance**:

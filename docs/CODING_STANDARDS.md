@@ -123,7 +123,7 @@ Diesel's `schema.rs` stays global, so the compiler does not enforce these rules.
 | `social/friends` | `friendships` |
 | `social/conversations` | `conversations`, `conversation_members`, `conversation_read_states`, `conversation_guest_read_states`, `conversation_hidden_states`, `conversation_pins`, `direct_message_requests` |
 | `social/groups/invitations` | `group_invitations` |
-| `social/messages` | `conversation_messages`, `conversation_message_attachments`, `message_reactions`, `meeting_message_recipients` |
+| `social/messages` | `conversation_messages`, `conversation_message_attachments`, `message_reactions`, `meeting_message_recipients`, `message_edit_unreads` |
 | `social/notifications` | `notifications` |
 | `social/segments` | `chat_segments`, `chat_segment_conversations` |
 | `rooms/calls` | `call_sessions`, `call_session_members`, `revoked_sfu_rooms` |
