@@ -99,8 +99,11 @@ How far your own message has got, shown as ticks: sending, sent (one tick), deli
 _Avoid_: Receipt, seen status
 
 **Formatting**:
-How the text of a message looks and is arranged: bold, italic, links, lists, quotes, code. Messages sent before formatting existed keep every character as it was typed.
+How the text of a message looks and is arranged: bold, italic, links, headings, lists, quotes, code. Messages sent before formatting existed keep every character as it was typed.
 _Avoid_: Markdown (to users), rich text, styling
+
+**Chat command**:
+A short name typed after a slash at the start of a line, such as `/h1`, `/code`, or `/giphy`, that formats the line or adds something to the message. The formatting menu lists the same commands.
 
 **Code block**:
 Lines of code in a message, shown with their language, colours, and a Copy button. The sender can correct the language, and everyone sees that choice.
@@ -113,9 +116,5 @@ _Avoid_: Updated message, revision, message version
 ### App
 
 **Appearance**:
-Whether the app shows light or dark, or follows your device's system setting. Each device keeps its own.
+Whether the app shows light or dark, or follows your device's system setting. Everything follows it, the call screen, the mini call, and the call popout included. Each device keeps its own.
 _Avoid_: Theme (the code uses it for branding), dark mode toggle, color scheme
-
-**Call screen appearance**:
-Whether the call screen, the mini call, and the meeting chat show dark, light, or match the app's appearance. Inside a room it takes priority over the app's appearance and leaves the rest of the app unchanged. Each device keeps its own.
-_Avoid_: Meeting theme, room mode
